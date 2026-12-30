@@ -56,12 +56,12 @@ def find_files_cli(
     sep = os.sep.encode() if output_paths else b':'
     repo_files = find_files(config, pattern)
     for repo, matching in repo_files.items():
+        prefix = (
+            color.fmtb(repo.encode(), color.BLUE_B, use_color=use_color) +
+            color.fmtb(sep, color.TURQUOISE, use_color=use_color)
+        )
         for filename in matching:
-            sys.stdout.buffer.write(
-                color.fmtb(repo.encode(), color.BLUE_B, use_color=use_color) +
-                color.fmtb(sep, color.TURQUOISE, use_color=use_color) +
-                filename + b'\n',
-            )
+            sys.stdout.buffer.write(prefix + filename + b'\n')
     return not repo_files
 
 

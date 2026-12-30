@@ -69,14 +69,13 @@ def grep_cli(
     except GrepError as e:
         return e.args[0]
     for repo, stdout in sorted(matching.items()):
-        repo_b = repo.encode()
+        prefix = (
+            color.fmtb(repo.encode(), color.BLUE_B, use_color=use_color) +
+            color.fmtb(sep, color.TURQUOISE, use_color=use_color)
+        )
         for line in stdout.splitlines():
-            sys.stdout.buffer.write(
-                color.fmtb(repo_b, color.BLUE_B, use_color=use_color) +
-                color.fmtb(sep, color.TURQUOISE, use_color=use_color) +
-                line + b'\n',
-            )
-            sys.stdout.buffer.flush()
+            sys.stdout.buffer.write(prefix + line + b'\n')
+        sys.stdout.buffer.flush()
     return int(not matching)
 
 
